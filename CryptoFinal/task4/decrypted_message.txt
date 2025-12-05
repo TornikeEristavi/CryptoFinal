@@ -1,0 +1,13 @@
+CONFIDENTIAL – FOR INTERNAL USE ONLY
+
+Subject: Urgent Security Patch Required
+Date: December 2025
+
+All servers must apply the latest OpenSSL patch by tomorrow.
+CVE-2025-1234 allows remote code execution.
+
+Contact the security team immediately if you need assistance.
+
+Signed,
+Alice
+Information Security Officer

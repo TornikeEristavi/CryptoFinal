@@ -1,0 +1,28 @@
+# Encrypted Messaging App Prototype
+
+## Goal
+Implement a mini encrypted messaging system using RSA for key exchange and AES-256 for message encryption.
+
+## Encryption Flow
+1. **User A generates RSA key pair**:
+   - Creates 2048-bit RSA private/public keys.
+   - Shares public key (saved as `public_key.pem`).
+
+2. **User B encrypts the message**:
+   - Reads plaintext from `message.txt`.
+   - Generates random 256-bit AES key and 128-bit IV.
+   - Encrypts message with AES-256-CBC and PKCS7 padding.
+   - Saves IV + ciphertext to `encrypted_message.bin`.
+   - Encrypts AES key with RSA public key (OAEP padding with SHA-256).
+   - Saves to `aes_key_encrypted.bin`.
+
+3. **User A decrypts**:
+   - Decrypts AES key using RSA private key.
+   - Decrypts message using AES key and IV.
+   - Saves plaintext to `decrypted_message.txt`.
+   - Verifies it matches original.
+
+## Notes
+- Hybrid approach: RSA for secure key sharing, AES for efficient encryption.
+- Uses `cryptography` library in Python.
+- In a real app, protect private keys and use secure channels for public key sharing.

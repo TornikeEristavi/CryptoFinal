@@ -1,0 +1,20 @@
+Signature Verification Explanation
+
+When Bob ran: gpg --decrypt signed_message.asc
+Result:
+→ Good signature from "Alice <alice@company.local>"
+
+How the signature works:
+1. Alice hashes the message
+2. Alice encrypts the hash with her private key → digital signature
+3. Bob decrypts the signature using Alice's public key → gets original hash
+4. Bob hashes the received message and compares → match = valid
+
+This proves:
+• Authentication – only Alice could have signed it
+• Integrity – message was not modified
+• Non-repudiation – Alice cannot deny sending it
+
+Confidentiality: message encrypted with Bob's public key → only Bob can read.
+
+All Week 5 concepts demonstrated successfully.
